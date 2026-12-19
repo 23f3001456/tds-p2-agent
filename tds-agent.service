@@ -1,0 +1,31 @@
+[Unit]
+Description=IIT Madras TDS 2026-09 P2 Telegram Automation Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tdsagent
+Group=tdsagent
+WorkingDirectory=/opt/tds-p2-agent
+EnvironmentFile=/opt/tds-p2-agent/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/tds-p2-agent/.venv/bin/python /opt/tds-p2-agent/agent.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/tds-p2-agent/data /opt/tds-p2-agent/logs
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tds-agent
+
+[Install]
+WantedBy=multi-user.target

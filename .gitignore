@@ -1,0 +1,28 @@
+# Secrets and Telegram session files (NEVER commit)
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+
+# Local state & logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+data/
+logs/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
